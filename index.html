@@ -1,0 +1,238 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Happy Birthday</title>
+
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;1,400&family=Inter:wght@300;400;500&display=swap" rel="stylesheet">
+
+  <style>
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      min-height: 100vh;
+      min-height: 100dvh;
+      background:
+        radial-gradient(circle at 20% 15%, rgba(255, 255, 255, 0.95) 0 3%, transparent 18%),
+        linear-gradient(145deg, #fff5f8 0%, #fbdfe8 55%, #f4cad8 100%);
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      font-family: "Inter", sans-serif;
+      overflow: hidden;
+      position: relative;
+    }
+
+    .glow {
+      position: fixed;
+      border-radius: 50%;
+      filter: blur(65px);
+      opacity: 0.42;
+      pointer-events: none;
+    }
+
+    .float {
+      position: fixed;
+      color: #d8899f;
+      opacity: 0.34;
+      pointer-events: none;
+      user-select: none;
+      animation: drift 10s ease-in-out infinite;
+      z-index: 1;
+    }
+
+    @keyframes drift {
+      0%, 100% {
+        transform: translateY(0) rotate(-8deg);
+      }
+      50% {
+        transform: translateY(-24px) rotate(8deg);
+      }
+    }
+
+    .card {
+      width: 380px;
+      max-width: 90%;
+      background: rgba(255, 250, 252, 0.88);
+      backdrop-filter: blur(14px);
+      border-radius: 32px;
+      padding: 48px 38px 42px;
+      text-align: center;
+      box-shadow: 0 22px 55px rgba(172, 100, 126, 0.16);
+      position: relative;
+      z-index: 3;
+      border: 1px solid rgba(230, 166, 189, 0.48);
+    }
+
+    .ribbon {
+      position: absolute;
+      width: 78px;
+      height: 78px;
+      top: -20px;
+      right: -18px;
+      display: grid;
+      place-items: center;
+      font-size: 38px;
+      transform: rotate(10deg);
+    }
+
+    .cake {
+      font-size: 36px;
+      margin-bottom: 2px;
+    }
+
+    h1 {
+      font-family: "Playfair Display", serif;
+      font-weight: 400;
+      font-style: italic;
+      font-size: 40px;
+      color: #94566a;
+      margin: 8px 0 4px;
+      letter-spacing: 0.5px;
+    }
+
+    .sub {
+      margin: 0 0 4px;
+      color: #ca8aa0;
+      font-size: 12px;
+      font-weight: 500;
+      text-transform: uppercase;
+      letter-spacing: 3px;
+    }
+
+    .divider {
+      width: 50px;
+      height: 1px;
+      background: #e9bac8;
+      margin: 16px auto 20px;
+    }
+
+    .greeting {
+      font-size: 16px;
+      font-weight: 300;
+      color: #7e5864;
+      line-height: 1.7;
+      margin: 0 0 24px;
+    }
+
+    .greeting em {
+      color: #bb7189;
+      font-style: italic;
+    }
+
+    input {
+      width: 100%;
+      padding: 14px 18px;
+      border-radius: 28px;
+      border: 1px solid #ecc1cf;
+      font-size: 15px;
+      font-weight: 300;
+      text-align: center;
+      outline: none;
+      background: rgba(255, 255, 255, 0.88);
+      color: #704654;
+      font-family: "Inter", sans-serif;
+      transition: 0.3s;
+    }
+
+    input:focus {
+      border-color: #bd7a91;
+      box-shadow: 0 0 0 4px rgba(210, 135, 160, 0.14);
+    }
+
+    input::placeholder {
+      color: #d7adb9;
+      font-style: italic;
+    }
+
+    button {
+      margin-top: 18px;
+      padding: 12px 38px;
+      border-radius: 28px;
+      border: none;
+      background: #b66f86;
+      color: #fff;
+      font-size: 13px;
+      font-weight: 500;
+      font-family: "Inter", sans-serif;
+      letter-spacing: 1.5px;
+      text-transform: uppercase;
+      cursor: pointer;
+      transition: background 0.25s, transform 0.25s;
+    }
+
+    button:hover {
+      background: #9c5b70;
+      transform: translateY(-2px);
+    }
+
+    .footer-note {
+      margin-top: 26px;
+      font-size: 12px;
+      font-weight: 300;
+      color: #c79aaa;
+      font-style: italic;
+    }
+  </style>
+</head>
+<body>
+  <div class="glow" style="width:380px;height:380px;background:#ffb7cd;top:-180px;left:-120px;"></div>
+  <div class="glow" style="width:340px;height:340px;background:#c8afe1;bottom:-150px;right:-100px;"></div>
+  <div class="glow" style="width:300px;height:300px;background:#ffd3a8;top:20%;right:-170px;"></div>
+
+  <div class="card">
+    <div class="ribbon">🎀</div>
+    <div class="cake">🎂</div>
+    <p class="sub">today is all about you</p>
+    <h1>Happy Birthday!</h1>
+    <div class="divider"></div>
+    <p class="greeting">
+      oh, look! it's your special day<br />
+      <em>enter your birthday pass</em>
+    </p>
+
+    <input id="code" placeholder="♡ your code ♡" autocomplete="off" />
+    <button onclick="go()">enter</button>
+
+    <p class="footer-note">— with love, ailyra —</p>
+  </div>
+
+  <script>
+    const decorations = ["♡", "✿", "🎀", "✦", "♡"];
+    for (let i = 0; i < 18; i++) {
+      const el = document.createElement("div");
+      el.className = "float";
+      el.innerText = decorations[Math.floor(Math.random() * decorations.length)];
+      el.style.left = Math.random() * 100 + "vw";
+      el.style.top = Math.random() * 100 + "vh";
+      el.style.fontSize = (14 + Math.random() * 18) + "px";
+      el.style.animationDelay = (Math.random() * 6) + "s";
+      el.style.animationDuration = (9 + Math.random() * 5) + "s";
+      document.body.appendChild(el);
+    }
+
+    const passcodes = {
+      "babykyo": "ciolive.html",
+      "matcha": "kimz.html",
+      
+    };
+	
+	function go() {
+		const val = document.getElementById("code").value.toLowerCase().trim();
+		if (passcodes[val]) {
+			window.location.href = passcodes[val];
+		} else {
+			alert("🎂 wrong code, try again love <3");
+		}
+	}
+
+    document.getElementById("code").addEventListener("keydown", function (e) {
+      if (e.key === "Enter") go();
+    });
+  </script>
+</body>
+</html>
